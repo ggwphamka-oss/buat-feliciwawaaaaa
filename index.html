@@ -163,11 +163,10 @@
       <button onclick="gantiTestimoni()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl mb-2.5 transition">
         Ganti Testimoni Lain 🔄
       </button>
-      <button onclick="nextStep(5, 'GOMBAL LAGI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lanjut ke Gombalan Lagi →
+      <button onclick="nextStep(6, 'SYARAT & KETENTUAN')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+        Lanjut ke Syarat & Ketentuan →
       </button>
     </div>
-
 
     <!-- ========================================== -->
     <!-- SLIDE 5: Syarat & Ketentuan          -->
@@ -200,7 +199,7 @@
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">FOTO & CERITA SINGKAT</span>
       <h2 class="text-xl font-extrabold mb-3">Momen Berkesan Kita</h2>
 
-            <div class="grid grid-cols-3 gap-2 mb-4">
+      <div class="grid grid-cols-3 gap-2 mb-4">
         <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm -rotate-1">
           <img src="foto-1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/300x300/ffe4e6/e11d48?text=Foto+1'" class="w-full h-24 object-cover rounded-lg mb-1">
           <p class="text-[10px] font-semibold text-slate-600 text-center truncate">Momen 1</p>
@@ -215,7 +214,6 @@
         </div>
       </div>
 
-
       <!-- Tab Timeline Cerita Interaktif -->
       <div class="flex gap-1.5 justify-center mb-3">
         <button id="tabCerita1" onclick="pilihCerita(1)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500 text-white transition">1. Awal Jumpa</button>
@@ -229,7 +227,7 @@
         </p>
       </div>
 
-      <button onclick="nextStep(7, 'CERITA Sedikit')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
+      <button onclick="nextStep(8, 'CERITA Sedikit')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
         Lanjut ke Cerita Lengkap ↓
       </button>
     </div>
@@ -306,7 +304,7 @@
         </p>
 
         <!-- 6282162066928-->
-        <a href="https://wa.me/6282162066928?text=iyaa%20felii:%20mauu%20jadi%20ke%20pacar hamka" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-200 transition">
+        <a href="https://wa.me/6282162066928?text=iyaa%20felii:%20mauu%20jadi%20ke%20pacar%20hamka" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-200 transition">
           Kirim Jawaban ke WhatsApp 💬
         </a>
       </div>
@@ -371,12 +369,6 @@
       idxTestimoni = (idxTestimoni + 1) % daftarTestimoni.length;
       document.getElementById('isiTestimoni').textContent = daftarTestimoni[idxTestimoni].teks;
       document.getElementById('namaTestimoni').textContent = daftarTestimoni[idxTestimoni].nama;
-    }
-
-    ];
-    function acakGombal() {
-      idxGombal = (idxGombal + 1) % daftarGombal.length;
-      document.getElementById('teksGombalAcak').textContent = daftarGombal[idxGombal];
     }
 
     // Slide 6: Validasi Checkbox
