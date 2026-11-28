@@ -23,6 +23,18 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* Custom scrollbar halus untuk area cerita panjang */
+    .cerita-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cerita-scroll::-webkit-scrollbar-track {
+      background: #fff1f2;
+      border-radius: 9999px;
+    }
+    .cerita-scroll::-webkit-scrollbar-thumb {
+      background: #fda4af;
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="bg-gradient-to-br from-rose-100 via-pink-50 to-amber-100 min-h-screen flex items-center justify-center p-4 text-slate-800">
@@ -31,97 +43,70 @@
 
     <!-- Indikator Slide & Progress Bar -->
     <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-2">
-      <span>SLIDE <span id="slideNum">1</span> / 11</span>
+      <span>SLIDE <span id="slideNum">1</span> / 9</span>
       <span id="slideTag" class="text-rose-500">PEMBUKA</span>
     </div>
     <div class="w-full bg-slate-200 h-2 rounded-full mb-6 overflow-hidden">
-      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 9.09%;"></div>
+      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 11.11%;"></div>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 1: Judul & Gombalan Pembuka          -->
+    <!-- SLIDE 1: Judul & Pembuka          -->
     <!-- ========================================== -->
     <div id="step-1" class="step-card active text-center">
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">PRESENTASI PENTING</span>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Kenapa Harus Pacaran Sama Aku</h1>
       <p class="text-slate-600 text-sm mb-5">
-        ISI SENDIRI: Gombalan pembuka receh (contoh: "Kamu tau nggak bedanya kamu sama WiFi? Kalau WiFi nyambung ke HP, kalau kamu nyambung ke masa depanku.")
+        Hidup terlalu singkat untuk di lewatkan tanpa mencoba cintakuuu
       </p>
 
       <div id="celetukanAwal" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold p-3 rounded-xl mb-4">
-        ISI SENDIRI: Celetukan receh tambahan pas dia klik tombol di bawah
+        Memang hidup terlalu singkat, masa ga coba cintanya hamkaa
       </div>
 
       <button id="btnMulai1" onclick="bukaCeletukanAwal()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-200 transition active:scale-95">
         Mulai Investigasi 🔍
       </button>
-      <button id="btnLanjut1" onclick="nextStep(2, 'CEK REAKSI')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl transition">
+      <button id="btnLanjut1" onclick="nextStep(2, 'TEBAK GOMBAL')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl transition">
         Lanjut ke Slide 2 →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 2: Detektor Reaksi Pertama           -->
+    <!-- SLIDE 2: Tebak-Tebakan       -->
     <!-- ========================================== -->
     <div id="step-2" class="step-card text-center">
-      <h2 class="text-xl font-extrabold mb-2">Detektor Kejujuran Dulu</h2>
-      <p class="text-sm text-slate-600 mb-5">
-        ISI SENDIRI: Pertanyaan iseng pas dia baru buka web ini (contoh: "Jujur, pas baca judul tadi kamu senyum-senyum dikit nggak?")
-      </p>
-
-      <div class="space-y-2.5 mb-4">
-        <button onclick="nextStep(3, 'TEBAK GOMBAL')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-4 rounded-xl transition">
-          ISI SENDIRI: Jawaban jujur #1 (contoh: "Iya, dikit doang tapi")
-        </button>
-        <button onclick="nextStep(3, 'TEBAK GOMBAL')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-xl transition">
-          ISI SENDIRI: Jawaban jujur #2 (contoh: "Banget, sampe salting")
-        </button>
-        <button onclick="tampilBohong()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-3 px-4 rounded-xl transition">
-          ISI SENDIRI: Jawaban bohong (contoh: "Biasa aja tuh, datar")
-        </button>
-      </div>
-
-      <p id="alarmBohong" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-3 rounded-xl border border-rose-200">
-        🚨 SENSOR MENDETEKSI KEBOHONGAN! Coba pencet jawaban yang jujur!
-      </p>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- SLIDE 3: Gombalan Tebak-Tebakan Receh      -->
-    <!-- ========================================== -->
-    <div id="step-3" class="step-card text-center">
       <h2 class="text-xl font-extrabold mb-3">Pemanasan Gombal Receh</h2>
       <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 mb-4">
         <p class="font-bold text-slate-800 text-sm">
-          ISI SENDIRI: Pertanyaan tebak-tebakan gombal (contoh: "Kamu tau nggak bedanya kamu sama kopi?")
+          Kenapa ada huruf "U" di kata cute? 
         </p>
       </div>
 
-      <div id="jawabanGombal3" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-5 text-sm text-slate-800">
+      <div id="jawabanGombal2" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-5 text-sm text-slate-800">
         <p class="font-bold text-amber-800 mb-1">Jawabannya:</p>
-        <p>ISI SENDIRI: Punchline gombalannya (contoh: "Kalau kopi bikin melek semalaman, kalau kamu bikin aku nggak bisa berhenti mikirin kamu.")</p>
+        <p>karena without U, im not sure what cute means.......wleeeeee</p>
       </div>
 
-      <button id="btnBuka3" onclick="bukaGombal3()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition">
+      <button id="btnBuka2" onclick="bukaGombal2()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition">
         Buka Jawabannya 👀
       </button>
-      <button id="btnLanjut3" onclick="nextStep(4, '3 KEAHLIAN')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+      <button id="btnLanjut2" onclick="nextStep(3, '3 KEAHLIAN')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
         Lanjut Lihat Skillku →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 4: 3 Keahlian Khusus                 -->
+    <!-- SLIDE 3: 3 Keahlian Khusus                 -->
     <!-- ========================================== -->
-    <div id="step-4" class="step-card">
+    <div id="step-3" class="step-card">
       <h2 class="text-xl font-extrabold mb-1">3 Keahlian Khususku</h2>
       <p class="text-xs text-slate-500 mb-4">Klik tombol "Tes" di masing-masing skill buat ngecek kualitasnya:</p>
 
       <div class="space-y-3 mb-5 text-sm">
-        <!-- Skill 1 -->
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
           <div class="flex justify-between items-center mb-1.5">
-            <span class="font-bold text-slate-800">1. ISI SENDIRI: Keahlian #1</span>
+            <span class="font-bold text-slate-800">1. JAGO MAIN EFOOTBAL</span>
             <button onclick="tesSkill(1)" class="text-xs bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg">Tes</button>
           </div>
           <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-1">
@@ -130,10 +115,9 @@
           <p id="ketSkill1" class="text-xs text-slate-500">Belum dites...</p>
         </div>
 
-        <!-- Skill 2 -->
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
           <div class="flex justify-between items-center mb-1.5">
-            <span class="font-bold text-slate-800">2. ISI SENDIRI: Keahlian #2</span>
+            <span class="font-bold text-slate-800">2. BISA NGEHABISIN 5 OMPRENG MBG SENDIRIAN</span>
             <button onclick="tesSkill(2)" class="text-xs bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg">Tes</button>
           </div>
           <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-1">
@@ -142,10 +126,9 @@
           <p id="ketSkill2" class="text-xs text-slate-500">Belum dites...</p>
         </div>
 
-        <!-- Skill 3 -->
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
           <div class="flex justify-between items-center mb-1.5">
-            <span class="font-bold text-slate-800">3. ISI SENDIRI: Keahlian #3</span>
+            <span class="font-bold text-slate-800">3. TULUS MENCINTAI FELI</span>
             <button onclick="tesSkill(3)" class="text-xs bg-pink-500 text-white font-bold px-2.5 py-1 rounded-lg">Tes</button>
           </div>
           <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-1">
@@ -155,116 +138,83 @@
         </div>
       </div>
 
-      <button onclick="nextStep(5, 'TESTIMONI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lihat Testimoni Palsu →
+      <button onclick="nextStep(4, 'TESTIMONI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+        Lihat Testimoni Beberapa Orang →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 5: Testimoni Palsu                   -->
+    <!-- SLIDE 4: Testimoni Beberapa Orang               -->
     <!-- ========================================== -->
-    <div id="step-5" class="step-card text-center">
+    <div id="step-4" class="step-card text-center">
       <h2 class="text-xl font-extrabold mb-1">Kata Mereka Tentang Aku</h2>
       <p class="text-xs text-slate-500 mb-4">100% review terpercaya (katanya):</p>
 
       <div class="bg-amber-50/90 p-5 rounded-2xl border border-amber-200 mb-4 min-h-[140px] flex flex-col justify-center">
         <div class="text-amber-500 text-sm mb-2">⭐⭐⭐⭐⭐</div>
         <p id="isiTestimoni" class="text-sm italic text-slate-700 mb-3">
-          "ISI SENDIRI: Testimoni palsu #1 (contoh: Anaknya baik, nggak pernah macem-macem, cocok banget jadi menantu idaman.)"
+          "Si Hamka itu orangnya kalau disuruh-suruh kadang mikir dulu, tapi kalau udah jagain orang yang dia sayang, nggak setengah-setengah."
         </p>
         <p id="namaTestimoni" class="text-xs font-extrabold text-slate-900">
-          — ISI SENDIRI: Nama pemberi testimoni #1 (contoh: Mama Kamu)
+          — Mami
         </p>
       </div>
 
       <button onclick="gantiTestimoni()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl mb-2.5 transition">
         Ganti Testimoni Lain 🔄
       </button>
-      <button onclick="nextStep(6, 'SIMULASI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lanjut ke Simulasi →
+      <button onclick="nextStep(5, 'GOMBAL LAGI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+        Lanjut ke Gombalan Lagi →
       </button>
     </div>
 
-    <!-- ========================================== -->
-    <!-- SLIDE 6: Simulasi "Kalau Kita Pacaran"     -->
-    <!-- ========================================== -->
-    <div id="step-6" class="step-card text-center">
-      <h2 class="text-xl font-extrabold mb-2">Simulasi Kalau Pacaran</h2>
-      <p class="text-xs text-slate-600 mb-4">Geser pengukur di bawah ini buat lihat responku pas kamu lagi lapar atau bad mood:</p>
-
-      <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 mb-4">
-        <label class="block text-xs font-bold text-rose-600 mb-2">
-          LEVEL LAPAR / BAD MOOD KAMU: <span id="angkaMood">50</span>%
-        </label>
-        <input type="range" min="0" max="100" value="50" oninput="ubahMood(this.value)" class="w-full accent-rose-500 cursor-pointer mb-3">
-        <p id="responMood" class="text-sm font-semibold text-slate-800">
-          ISI SENDIRI: Respon default pas level 50% (contoh: "Otw bawain cemilan kesukaan kamu biar senyum lagi!")
-        </p>
-      </div>
-
-      <button onclick="nextStep(7, 'GOMBAL LAGI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lanjut Lagi →
-      </button>
-    </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 7: Generator Gombalan Receh          -->
+    <!-- SLIDE 5: Syarat & Ketentuan          -->
     <!-- ========================================== -->
-    <div id="step-7" class="step-card text-center">
-      <h2 class="text-xl font-extrabold mb-1">Stok Gombalan Receh</h2>
-      <p class="text-xs text-slate-500 mb-4">Klik tombol di bawah kalau gombalan tadi masih kurang receh:</p>
-
-      <div class="bg-pink-50 p-5 rounded-2xl border border-pink-200 mb-4 min-h-[120px] flex items-center justify-center">
-        <p id="teksGombalAcak" class="text-sm font-bold text-slate-800">
-          "ISI SENDIRI: Gombalan receh #1 (contoh: Kamu tau nggak kenapa langit malem gelap? Soalnya cahayanya pindah ke senyum kamu semua.)"
-        </p>
-      </div>
-
-      <button onclick="acakGombal()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 rounded-xl mb-2.5 transition">
-        Minta Gombalan Lagi 🎲
-      </button>
-      <button onclick="nextStep(8, 'ATURAN MAIN')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lanjut ke Aturan Main →
-      </button>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- SLIDE 8: Syarat & Ketentuan Absurd         -->
-    <!-- ========================================== -->
-    <div id="step-8" class="step-card">
+    <div id="step-6" class="step-card">
       <h2 class="text-xl font-extrabold mb-2">Syarat & Ketentuan Pacaran</h2>
       <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-2 mb-4">
-        <p>• <strong>Pasal 1:</strong> ISI SENDIRI: Syarat lucu #1 (contoh: Wajib bagi makanan kalau lagi jajan bareng.)</p>
-        <p>• <strong>Pasal 2:</strong> ISI SENDIRI: Syarat lucu #2 (contoh: Dilarang ngilang tanpa kabar, kecuali ketiduran.)</p>
-        <p>• <strong>Pasal 3:</strong> ISI SENDIRI: Syarat lucu #3 (contoh: Kalau ngambek wajib kasih kode, jangan nyuruh nebak-nebak.)</p>
+        <p>• <strong>Pasal 1:</strong> Dilarang Tepuk Pundak Orang / Di Tepuk Pundak</p>
+        <p>• <strong>Pasal 2:</strong> Dilarang Main Narik Narik Tas Sama Bop🙄🙄🙄</p>
+        <p>• <strong>Pasal 3:</strong> Dilarang Nge Scam😓😓🙄🙄🙄</p>
       </div>
 
       <label class="flex items-center gap-2.5 text-xs font-bold text-slate-700 mb-4 cursor-pointer">
         <input id="cekAturan" type="checkbox" class="w-4 h-4 accent-rose-500">
-        <span>Saya setuju sama semua pasal receh di atas</span>
+        <span>Saya setuju sama semua pasal di atas</span>
       </label>
 
       <button onclick="validasiAturan()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
-        Lanjut ke Bagian Spesial →
+        Lanjut ke Cerita & Foto →
       </button>
       <p id="errorAturan" class="hidden text-xs text-rose-600 font-bold text-center mt-2">
-        Centang dulu dong setujunya! 😅
+        Centang dulu dong setujunya! 🙄
       </p>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 9: Cerita Kita & Foto Berkesan       -->
+    <!-- SLIDE 6: Cerita Kita & Foto Berkesan       -->
     <!-- ========================================== -->
-    <div id="step-9" class="step-card text-center">
-      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">SERIUS DIKIT</span>
-      <h2 class="text-xl font-extrabold mb-3">Cerita Kita Berdua</h2>
+    <div id="step-7" class="step-card text-center">
+      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">FOTO & CERITA SINGKAT</span>
+      <h2 class="text-xl font-extrabold mb-3">Momen Berkesan Kita</h2>
 
-      <!-- Bingkai Foto Ala Polaroid -->
-      <!-- GANTI 'foto-kita.jpg' dengan nama file foto yang kamu upload ke GitHub -->
-      <div class="bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-slate-200 mb-4 max-w-[240px] mx-auto">
-        <img src="foto-kita.jpg" alt="Foto Kita" onerror="this.src='https://placehold.co/400x400/ffe4e6/e11d48?text=Upload+foto-kita.jpg'" class="w-full h-44 object-cover rounded-xl mb-2">
-        <p class="text-[11px] font-bold text-slate-500">ISI SENDIRI: Caption singkat di bawah foto</p>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+        <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm -rotate-1">
+          <img src="foto-1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/300x300/ffe4e6/e11d48?text=Foto+1'" class="w-full h-24 object-cover rounded-lg mb-1">
+          <p class="text-[10px] font-semibold text-slate-600 text-center truncate">Momen 1</p>
+        </div>
+        <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+          <img src="foto-2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/300x300/ffe4e6/e11d48?text=Foto+2'" class="w-full h-24 object-cover rounded-lg mb-1">
+          <p class="text-[10px] font-semibold text-slate-600 text-center truncate">Momen 2</p>
+        </div>
+        <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm rotate-1">
+          <img src="foto-3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/300x300/ffe4e6/e11d48?text=Foto+3'" class="w-full h-24 object-cover rounded-lg mb-1">
+          <p class="text-[10px] font-semibold text-slate-600 text-center truncate">Momen 3</p>
+        </div>
       </div>
+
 
       <!-- Tab Timeline Cerita Interaktif -->
       <div class="flex gap-1.5 justify-center mb-3">
@@ -273,60 +223,99 @@
         <button id="tabCerita3" onclick="pilihCerita(3)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 transition">3. Sekarang</button>
       </div>
 
-      <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-100 text-xs sm:text-sm text-slate-700 text-left mb-5 min-h-[95px]">
+      <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100 text-xs text-slate-700 text-left mb-4 min-h-[85px]">
         <p id="isiCeritaKita">
           ISI SENDIRI (Bagian 1): Ceritain awal kalian ketemu atau pertama kali kenal yang masih kamu inget sampe sekarang...
         </p>
       </div>
 
-      <button onclick="nextStep(10, 'PENENTUAN')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
-        Menuju Pertanyaan Terakhir 💖
+      <button onclick="nextStep(7, 'CERITA Sedikit')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
+        Lanjut ke Cerita Lengkap ↓
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 10: Pertanyaan Inti (Nembak)         -->
+    <!-- SLIDE 7: Sedikit......-->
     <!-- ========================================== -->
-    <div id="step-10" class="step-card text-center">
-      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">PERTANYAAN FINAL</span>
-      <h2 class="text-lg font-bold text-slate-700 mb-2">
-        ISI SENDIRI: Gombalan penutup sebelum nembak (contoh: "Dari semua slide tadi, intinya cuma satu...")
-      </h2>
-      <p class="text-2xl font-extrabold text-slate-900 mb-6">Mau nggak pacaran sama aku?</p>
+    <div id="step-8" class="step-card">
+      <div class="flex items-center justify-between mb-1">
+        <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-2.5 py-0.5 rounded-full">BACA SAMPAI BAWAH</span>
+        <span id="persenScroll" class="text-[11px] font-bold text-slate-400">Scroll: 0%</span>
+      </div>
+      <h2 class="text-xl font-extrabold mb-3">SEDIKIT KILAS BALIK LAH YAA</h2>
 
-      <div class="flex flex-col sm:flex-row gap-3 justify-center items-center min-h-[115px]">
-        <button id="btnMau" onclick="terimaCinta()" class="bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 px-8 rounded-xl shadow-lg shadow-rose-200 transition-all duration-200">
-          MAU! ❤️
-        </button>
+      <!-- Kotak Cerita Panjang yang Bisa Di-Scroll ke Bawah -->
+      <div id="kotakCeritaPanjang" onscroll="cekScrollCerita()" class="cerita-scroll max-h-60 overflow-y-auto bg-rose-50/60 border border-rose-200 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed space-y-3 mb-3">
+        <p>
+          Keinget banget pas feli nge chat hamka buat nanyain boleh pinjem sarung buat outbound gaa yaaa? wkskwk dan lucunya waktu itu hamka cuman ng-like pesan nya felii karena waktu itu hamka ngerasa kalo emang itu modusnya feli aja biar bisa ngedeketin hamkaa🙄hduhh apalagi pas ngechat buat nitip di beliin buku saku, hanya hmka balas 2 bubble chat yang isinya cuman "hah emang disuruh beli?" sama "okeoke" disitu karna emang lagi zaman stecu setecu nya karena feli juga "BISA DIBILANG" udh deket ama cowo ( bop bop bop) yaa jadinya hamka jaga jarak ajaaaa
+        </p>
+        <p>
+          Trus feli selalu nyari nyari alasan buat kita ngobrol, kyak "ada ceritaku"🙄 walaupun ceritanya baru terceritakan pas feli yang datang ke deket kursi nya hamkaa si wkwk,gatau sii feli emang udah muak nunggu hamka yang datang buat dengar 🙄🙄 selucu itu feli dulu tapi hamka masih tetep dengan stelan cuek nyaa wwkwk.Waktu outbound 33 kemaren juga hmka ingat bngt, feli tiba tiba ngajak foto katanya mau jj transisi dari capemdat jadi pemdat wkskwl lucu bsnget disitu, yaa hamka ngehargai dan nerima nerima ajaa yaudaa la tu tercipta fotbar pertama kitaa. sedih juga sekarang sama smaa jadi capemdatgur yaaa wkwkwk 
+        </p>
+        <p>
+          Hamka sangat ngehargaii loh beng beng pemberian felii, padahal itu aku bilang engga loo pas ditawarin beng beng, tapi feli tetep masukin beng beng itu ke tas nya hamkaaa. pas dirumah hamka cek tas buat ngambil hp kaget adaa beng beng, dan aku notis juga ada tulisan "kalo di tawari aku gabisa nolak" di kemasan beng beng nyaa.....jadi gimana gituu hamka ngingatnya yaa. kayak feli itu ngeusahain banget loo buat deket sama hamka, dan semenjak saat itu perlahan hamka mulai buka hati buat feli, hamka mulai excited nge chat felii.... reply reply story nya felii, reply notes nya feli, intinya hamka jd mulai tertarik sama feli, dan lucunya pas kita yang statusnya temen ini mulai cemburu satu smaa lain kayak when yaaa diginiin sama si ..., when ya digituin sama si ..., wkwkkwk lucu x disitu. Aku karna udh mulai nyaman sama feli mulai ga jaga sikap lagi kalau chatan lagsung kek blak blakan aja nge spam stiker huruf huruf yang di susun wkwkw ntah jadi hndr, dvb, hqnz. intinya berkaitan laa sama cemburunya hamkaa kalo feli deket deket cowo, karena feli jugaa ngeladeni dengan buat HES gatau aku apa maksudnya HES HES ini hanya FAL yang kutahu disitu.... ternyata feli cemburu sampe cerita sama glen kalo aku ngedengerin cerita sfr WKWKWK kayak lucu x gitu loooo kita itukan gapunya hubungann🙄🙄🙄🙄
+        </p>
+        <p class="font-semibold text-rose-700">
+          Sejak pertama kali kita chatan hamka cuma pengen sebatas jadi temen aja gak lebih, tapi karena feli disitu keliatan lucu dan tulus banget sama hamkaa, jadinya feli bisa ngebuka hati hamka yang setecu inii, ngebikin hamka ngerasain butterfly era.... dan bikin hamka excited buka hp buat nunggu balesan chat dari feliiii, feli udah bikin hamka senyamann ituuu.......... intinya hamka bahagia bgt bisa kenal samaa feli, feli juga gak pernah nyerah buat bikin hmkaa suka sama felii..... karakter feli dan sifat feli itulah yang bikin hamka jadi kecintaan gini sama feli
+        </p>
+      </div>
 
-        <button id="btnNggak" onmouseover="godaTombolNggak()" onclick="godaTombolNggak()" class="bg-slate-200 text-slate-700 font-semibold py-2.5 px-5 rounded-xl transition-all duration-150">
-          Nggak
+      <!-- Interaksi Tambahan di Slide 8 -->
+      <div class="flex items-center justify-between text-xs text-slate-500 mb-4">
+        <span id="statusBaca">⬇️ Geser ke bawah buat baca sampai habis</span>
+        <button onclick="scrollKeBawahCerita()" class="text-rose-600 font-bold hover:underline">
+          Scroll ke bawah
         </button>
       </div>
 
-      <p id="teksGodaan" class="text-xs text-slate-500 italic mt-3 min-h-[18px]"></p>
+      <button onclick="nextStep(9, 'PENENTUAN')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
+        Lanjut ke Pertanyaan Terakhir 
+      </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 11: Perayaan & Kirim ke WhatsApp     -->
+    <!-- SLIDE 8: Pertanyaan Inti      -->
     <!-- ========================================== -->
-    <div id="step-11" class="step-card text-center py-4">
-      <div class="text-5xl mb-3">🥳💖🎉</div>
-      <h2 class="text-2xl font-extrabold text-rose-600 mb-2">ISI SENDIRI: Judul perayaan jadian (contoh: "Resmi Jadian Nih!")</h2>
-      <p class="text-slate-600 text-sm mb-6">
-        ISI SENDIRI: Pesan penutup manis & receh buat dia setelah klik MAU
-      </p>
+    <div id="step-9" class="step-card text-center">
+      <div id="areaNembak">
+        <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">PERTANYAAN FINAL</span>
+        <h2 class="text-base font-bold text-slate-700 mb-2">
+          Dari sekian banyak hal yang udah aku tulis di sini, cuma satu yang beneran pengen aku pastiin sekarang.
+        </h2>
+        <p class="text-2xl font-extrabold text-slate-900 mb-6">Felicia Arsanty Siregar Mau nggak pacaran sama Hamka?</p>
 
-      <!-- GANTI NOMOR_WA_KAMU (contoh: 6281234567890) -->
-      <a href="https://wa.me/NOMOR_WA_KAMU?text=ISI%20SENDIRI:%20Pesan%20otomatis%20ke%20WA" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-200 transition">
-        Kirim Jawaban ke WhatsApp 💬
-      </a>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center items-center min-h-[115px]">
+          <button id="btnMau" onclick="terimaCinta()" class="bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 px-8 rounded-xl shadow-lg shadow-rose-200 transition-all duration-200">
+            MAU! ❤️
+          </button>
+
+          <button id="btnNggak" onmouseover="godaTombolNggak()" onclick="godaTombolNggak()" class="bg-slate-200 text-slate-700 font-semibold py-2.5 px-5 rounded-xl transition-all duration-150">
+            Nggak
+          </button>
+        </div>
+
+        <p id="teksGodaan" class="text-xs text-slate-500 italic mt-3 min-h-[18px]"></p>
+      </div>
+
+      <!-- Muncul Setelah Klik MAU -->
+      <div id="areaDiterima" class="hidden py-3">
+        <div class="text-5xl mb-3">🥳💖🎉</div>
+        <h2 class="text-2xl font-extrabold text-rose-600 mb-2">ISI SENDIRI: Judul perayaan jadian (contoh: "Resmi Jadian Nih!")</h2>
+        <p class="text-slate-600 text-sm mb-6">
+          Kabarin hamka sekarang jugaa, karena feli udah nerima cintanyaa
+        </p>
+
+        <!-- 6282162066928-->
+        <a href="https://wa.me/6282162066928?text=iyaa%20felii:%20mauu%20jadi%20ke%20pacar hamka" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-200 transition">
+          Kirim Jawaban ke WhatsApp 💬
+        </a>
+      </div>
     </div>
 
   </div>
 
   <script>
-    const totalSlides = 11;
+    const totalSlides = 9;
 
     function nextStep(step, tag) {
       document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active'));
@@ -344,18 +333,13 @@
     }
 
     // Slide 2
-    function tampilBohong() {
-      document.getElementById('alarmBohong').classList.remove('hidden');
+    function bukaGombal2() {
+      document.getElementById('jawabanGombal2').classList.remove('hidden');
+      document.getElementById('btnBuka2').classList.add('hidden');
+      document.getElementById('btnLanjut2').classList.remove('hidden');
     }
 
-    // Slide 3
-    function bukaGombal3() {
-      document.getElementById('jawabanGombal3').classList.remove('hidden');
-      document.getElementById('btnBuka3').classList.add('hidden');
-      document.getElementById('btnLanjut3').classList.remove('hidden');
-    }
-
-    // Slide 4: 3 Keahlian Khusus
+    // Slide 3: 3 Keahlian Khusus
     const ketSkills = {
       1: "ISI SENDIRI: Komentar lucu skill #1 (contoh: 100% Fast response pas kamu gabut!)",
       2: "ISI SENDIRI: Komentar lucu skill #2 (contoh: 100% Siap jadi tukang cari makan!)",
@@ -367,7 +351,7 @@
       document.getElementById('ketSkill' + num).className = "text-xs font-bold text-emerald-600";
     }
 
-    // Slide 5: Testimoni Palsu
+    // Slide 4: Testimoni Palsu
     let idxTestimoni = 0;
     const daftarTestimoni = [
       {
@@ -389,46 +373,27 @@
       document.getElementById('namaTestimoni').textContent = daftarTestimoni[idxTestimoni].nama;
     }
 
-    // Slide 6: Simulasi Slider
-    function ubahMood(val) {
-      document.getElementById('angkaMood').textContent = val;
-      const respon = document.getElementById('responMood');
-      if (val < 35) {
-        respon.textContent = "ISI SENDIRI: Respon pas level rendah 0-34% (contoh: Mode aman! Waktunya gombalin kamu sampe salting.)";
-      } else if (val < 75) {
-        respon.textContent = "ISI SENDIRI: Respon pas level sedang 35-74% (contoh: Otw bawain cemilan kesukaan kamu biar senyum lagi!)";
-      } else {
-        respon.textContent = "ISI SENDIRI: Respon pas level tinggi 75-100% (contoh: SIAGA 1! Langsung meluncur bawa makanan + siap dengerin cerita!)";
-      }
-    }
-
-    // Slide 7: Generator Gombal Acak
-    let idxGombal = 0;
-    const daftarGombal = [
-      '"ISI SENDIRI: Gombalan receh #1 (contoh: Kamu tau nggak kenapa langit malem gelap? Soalnya cahayanya pindah ke senyum kamu semua.)"',
-      '"ISI SENDIRI: Gombalan receh #2 (contoh: Aku nggak butuh Google Maps, soalnya arah hidupku udah jelas ke kamu.)"',
-      '"ISI SENDIRI: Gombalan receh #3 (contoh: Kalau kamu jadi hujan, aku rela nggak bawa payung biar kehujanan rindu terus.)"'
     ];
     function acakGombal() {
       idxGombal = (idxGombal + 1) % daftarGombal.length;
       document.getElementById('teksGombalAcak').textContent = daftarGombal[idxGombal];
     }
 
-    // Slide 8: Validasi Checkbox
+    // Slide 6: Validasi Checkbox
     function validasiAturan() {
       if (!document.getElementById('cekAturan').checked) {
         document.getElementById('errorAturan').classList.remove('hidden');
         return;
       }
       document.getElementById('errorAturan').classList.add('hidden');
-      nextStep(9, 'CERITA KITA');
+      nextStep(7, 'CERITA & FOTO');
     }
 
-    // Slide 9: Cerita Kita & Foto
+    // Slide 6: Cerita Kita & Foto
     const ceritaKita = {
       1: "ISI SENDIRI (Bagian 1 - Awal Jumpa): Ceritain awal kalian ketemu atau pertama kali kenal yang masih kamu inget sampe sekarang...",
       2: "ISI SENDIRI (Bagian 2 - Hal Berkesan): Ceritain momen paling lucu, seru, atau berkesan waktu bareng atau ngobrol sama dia...",
-      3: "ISI SENDIRI (Bagian 3 - Sekarang): Tulis perasaan tulus kamu sekarang dan kenapa dia spesial buat kamu sebelum masuk ke slide berikutnya..."
+      3: "ISI SENDIRI (Bagian 3 - Sekarang): Tulis perasaan tulus kamu sekarang dan kenapa dia spesial buat kamu..."
     };
     function pilihCerita(bagian) {
       document.getElementById('isiCeritaKita').textContent = ceritaKita[bagian];
@@ -442,7 +407,29 @@
       });
     }
 
-    // Slide 10: Tombol Nembak
+    // Slide 8: Cerita Panjang Scrollable
+    function cekScrollCerita() {
+      const box = document.getElementById('kotakCeritaPanjang');
+      const maxScroll = box.scrollHeight - box.clientHeight;
+      const persen = maxScroll > 0 ? Math.min(100, Math.round((box.scrollTop / maxScroll) * 100)) : 100;
+      document.getElementById('persenScroll').textContent = "Scroll: " + persen + "%";
+
+      const status = document.getElementById('statusBaca');
+      if (persen >= 90) {
+        status.textContent = "✅ Udah kebaca sampai bawah!";
+        status.className = "text-emerald-600 font-bold";
+      } else {
+        status.textContent = "⬇️ Geser ke bawah buat baca sampai habis";
+        status.className = "";
+      }
+    }
+
+    function scrollKeBawahCerita() {
+      const box = document.getElementById('kotakCeritaPanjang');
+      box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Slide 9: Tombol Nembak & Perayaan
     let percobaanNggak = 0;
     let skalaMau = 1;
     const daftarTeksNggak = [
@@ -487,16 +474,17 @@
       percobaanNggak++;
     }
 
-    // Slide 11: Diterima
     function terimaCinta() {
       confetti({
-        particleCount: 140,
-        spread: 90,
+        particleCount: 150,
+        spread: 95,
         origin: { y: 0.6 }
       });
-      nextStep(11, 'RESMI!');
+      document.getElementById('areaNembak').classList.add('hidden');
+      document.getElementById('areaDiterima').classList.remove('hidden');
+      document.getElementById('slideTag').textContent = 'RESMI!';
+      document.getElementById('progressBar').style.width = '100%';
     }
   </script>
 </body>
 </html>
-
