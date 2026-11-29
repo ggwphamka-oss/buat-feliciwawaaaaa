@@ -549,16 +549,16 @@
           Udah gausah balas dari chat, feli bacain ajaa nnti kode ini sama hamka di skolah biar hamka tau kalo feli udah nerima cinta hamka.
         </p>
 
-        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-2xl p-4 mb-3">
+        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-2xl p-4 mb-4">
           <p class="text-[10px] font-bold uppercase tracking-wider text-rose-500 mb-1">KODE REDEEM SEKOLAH</p>
-          <p id="kodeRedeem" class="text-2xl font-extrabold tracking-widest text-slate-900">FELI-2011</p>
+          <p id="kodeRedeem" class="text-2xl font-extrabold tracking-widest text-slate-900">BOPBOP-2011</p>
           <p id="misiKode" class="text-[11px] font-semibold text-rose-700 mt-1.5">
             Misi: Sebutin kode ini sambil senyum paling manis pas ketemu di sekolah!
           </p>
         </div>
 
-        <button onclick="gantiKodeRedeem()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl mb-2 transition text-xs">
-          Acak Kode & Misi Lain 🎲
+        <button onclick="balikKeAwal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl mb-2 transition text-xs">
+          Balik ke Awal ↺
         </button>
         <p class="text-[11px] text-slate-400 italic">
           *Wajib dibacain langsung pas ketemu di sekolah ya!
@@ -854,20 +854,6 @@
       percobaanNggak++;
     }
 
-    const daftarKode = [
-      { kode: "FELI-2911", misi: "Misi: Sebutin kode ini sambil senyum paling manis pas ketemu di sekolah!" },
-      { kode: "SEKOLAH-88", misi: "Misi: Bacain kode ini pas ketemu di sekolah, gaboleh salting kabur!" },
-      { kode: "PEMDAT-01", misi: "Misi: Klaim kode ini langsung di depan Hamka!" },
-      { kode: "BATAGOR-77", misi: "Misi: Sebutin kode ini dengan suara jelas pas papasan!" }
-    ];
-    let idxKode = 0;
-
-    function gantiKodeRedeem() {
-      idxKode = (idxKode + 1) % daftarKode.length;
-      document.getElementById('kodeRedeem').textContent = daftarKode[idxKode].kode;
-      document.getElementById('misiKode').textContent = daftarKode[idxKode].misi;
-    }
-
     function terimaCinta() {
       confetti({
         particleCount: 150,
@@ -879,6 +865,33 @@
       document.getElementById('slideNum').textContent = totalSlides;
       document.getElementById('slideTag').textContent = 'RESMI!';
       document.getElementById('progressBar').style.width = '100%';
+    }
+
+    function balikKeAwal() {
+      amplopTerbuka = false;
+      stikerTerpilih = [];
+      clearTimeout(timerPeringatanTunggal);
+      document.getElementById('amplopUtama').classList.remove('open');
+      document.getElementById('panduanAmplop').classList.remove('hidden');
+      document.getElementById('panduanSetelahBuka').classList.add('hidden');
+      document.getElementById('btnLanjut1').classList.add('hidden');
+
+      percobaanNggak = 0;
+      skalaMau = 1;
+      const btnMau = document.getElementById('btnMau');
+      const btnNggak = document.getElementById('btnNggak');
+      btnMau.style.transform = '';
+      btnNggak.style.transform = '';
+      btnNggak.textContent = 'Nggak';
+      btnNggak.onclick = godaTombolNggak;
+      btnNggak.onmouseover = godaTombolNggak;
+      btnNggak.className = "bg-slate-200 text-slate-700 font-semibold py-2.5 px-5 rounded-xl transition-all duration-150";
+      document.getElementById('teksGodaan').textContent = '';
+
+      document.getElementById('areaDiterima').classList.add('hidden');
+      document.getElementById('areaNembak').classList.remove('hidden');
+
+      nextStep(1, 'PESAN MASUK');
     }
   </script>
 </body>
