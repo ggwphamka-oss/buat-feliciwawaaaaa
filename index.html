@@ -114,30 +114,69 @@
       transform: translateX(-50%) scale(0.5);
       pointer-events: none;
     }
-    /* Animasi Stiker Muncul Lalu Memudar */
-    .sticker-pop {
+    /* Stiker Galeri Interaktif */
+    .stiker-galeri {
       position: absolute;
-      font-size: 28px;
-      pointer-events: none;
-      z-index: 20;
-      animation: stickerFloatFade 2.2s ease-out forwards;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 14px;
+      border: 2px solid #fecdd3;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      z-index: 25;
+      transition: transform 0.2s ease, opacity 0.3s ease;
     }
-    @keyframes stickerFloatFade {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.4) rotate(-10deg);
-      }
-      25% {
-        opacity: 1;
-        transform: translate(var(--tx), calc(var(--ty) * 0.4)) scale(1.15) rotate(6deg);
-      }
-      75% {
-        opacity: 0.85;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(var(--tx) * 1.3), var(--ty)) scale(0.95) rotate(14deg);
-      }
+    .stiker-galeri:hover {
+      transform: scale(1.08);
+    }
+    .stiker-goyang {
+      animation: goyangTolak 0.35s ease;
+    }
+    @keyframes goyangTolak {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-8deg); }
+      75% { transform: translateX(8px) rotate(8deg); }
+    }
+    .stiker-pergi-kiri {
+      animation: pergiKiri 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      pointer-events: none;
+    }
+    .stiker-pergi-kanan {
+      animation: pergiKanan 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      pointer-events: none;
+    }
+    @keyframes pergiKiri {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-150px, -95px) scale(0.35) rotate(-35deg); }
+    }
+    @keyframes pergiKanan {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(150px, -95px) scale(0.35) rotate(35deg); }
+    }
+    .notif-stiker {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      z-index: 30;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      animation: popNotif 0.25s ease-out;
+    }
+    @keyframes popNotif {
+      from { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
     /* Custom scrollbar halus untuk area cerita panjang */
     .cerita-scroll::-webkit-scrollbar {
@@ -167,7 +206,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 1: Amplop Rahasia & Stiker Memudar   -->
+    <!-- SLIDE 1: Amplop Rahasia & Stiker Galeri     -->
     <!-- ========================================== -->
     <div id="step-1" class="step-card active text-center">
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">KHUSUS BUAT FELI</span>
@@ -191,7 +230,7 @@
       </div>
 
       <p id="panduanSetelahBuka" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-xl p-2.5 mb-4">
-        ✨ Stikernya udah muncul tuh! Klik tombol di bawah buat lanjut ke pembuka.
+        ✨ Pencet 2 stiker barengan biar keluar animasi perginya! Kalau cuma satu, stikernya bakal protes.
       </p>
 
       <button id="btnLanjut1" onclick="nextStep(2, 'PEMBUKA')" class="hidden w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-200 transition active:scale-95">
@@ -526,33 +565,123 @@
       document.getElementById('progressBar').style.width = ((step / totalSlides) * 100) + '%';
     }
 
-    // Slide 1: Amplop & Stiker Muncul Lalu Memudar
+    // Slide 1: Stiker dari galeri sendiri (upload ke repo GitHub)
+    // Wajib dipencet barengan buat keluar animasi pergi; kalau cuma 1 stiker akan protes
+    const stikerGaleri = [
+      "stiker-1.png",
+      "stiker-2.png",
+      "stiker-3.png",
+      "stiker-4.png"
+    ];
+
     let amplopTerbuka = false;
+    let stikerTerpilih = [];
+    let timerPeringatanTunggal = null;
+
+    function tampilkanNotifStiker(pesan) {
+      const wadah = document.getElementById('wadahAmplop');
+      const lama = wadah.querySelector('.notif-stiker');
+      if (lama) lama.remove();
+
+      const notif = document.createElement('div');
+      notif.className = 'notif-stiker';
+      notif.textContent = pesan;
+      wadah.appendChild(notif);
+
+      setTimeout(() => {
+        if (notif.parentElement) notif.remove();
+      }, 1500);
+    }
+
+    function buatStikerGaleri(srcFile, label) {
+      const img = document.createElement('img');
+      img.src = srcFile;
+      img.alt = label;
+      img.className = 'stiker-galeri';
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/120x120/ffe4e6/e11d48?text=' + encodeURIComponent(label);
+      };
+      return img;
+    }
+
+    function spawnPasanganStikerGaleri() {
+      const wadah = document.getElementById('wadahAmplop');
+      wadah.querySelectorAll('.stiker-galeri').forEach(el => el.remove());
+      stikerTerpilih = [];
+
+      const idx1 = Math.floor(Math.random() * stikerGaleri.length);
+      let idx2 = Math.floor(Math.random() * stikerGaleri.length);
+      if (stikerGaleri.length > 1 && idx2 === idx1) {
+        idx2 = (idx1 + 1) % stikerGaleri.length;
+      }
+
+      const s1 = buatStikerGaleri(stikerGaleri[idx1], 'Stiker 1');
+      const s2 = buatStikerGaleri(stikerGaleri[idx2], 'Stiker 2');
+
+      s1.style.left = '10%';
+      s1.style.top = '18%';
+      s2.style.right = '10%';
+      s2.style.top = '18%';
+
+      [s1, s2].forEach((stiker, posisiIdx) => {
+        stiker.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          if (stiker.classList.contains('stiker-pergi-kiri') || stiker.classList.contains('stiker-pergi-kanan')) {
+            return;
+          }
+
+          const sekarang = Date.now();
+          stikerTerpilih = stikerTerpilih.filter(item => sekarang - item.waktu <= 550);
+
+          if (!stikerTerpilih.some(item => item.el === stiker)) {
+            stikerTerpilih.push({ el: stiker, waktu: sekarang, posisiIdx });
+          }
+
+          stiker.style.transform = 'scale(1.14)';
+
+          if (stikerTerpilih.length >= 2) {
+            clearTimeout(timerPeringatanTunggal);
+            const [pertama, kedua] = stikerTerpilih;
+            stikerTerpilih = [];
+
+            pertama.el.classList.add(pertama.posisiIdx === 0 ? 'stiker-pergi-kiri' : 'stiker-pergi-kanan');
+            kedua.el.classList.add(kedua.posisiIdx === 0 ? 'stiker-pergi-kiri' : 'stiker-pergi-kanan');
+            tampilkanNotifStiker('Wushh! Stiker barengan terbang 🚀');
+
+            setTimeout(() => {
+              spawnPasanganStikerGaleri();
+            }, 800);
+          } else {
+            clearTimeout(timerPeringatanTunggal);
+            timerPeringatanTunggal = setTimeout(() => {
+              if (stikerTerpilih.length === 1 && stikerTerpilih[0].el === stiker) {
+                stiker.style.transform = '';
+                stiker.classList.remove('stiker-goyang');
+                void stiker.offsetWidth;
+                stiker.classList.add('stiker-goyang');
+                tampilkanNotifStiker('Harus pencet barengan woik!');
+                stikerTerpilih = [];
+              }
+            }, 260);
+          }
+        });
+      });
+
+      wadah.appendChild(s1);
+      wadah.appendChild(s2);
+    }
+
     function bukaAmplop() {
       const amplop = document.getElementById('amplopUtama');
       amplop.classList.add('open');
 
-      const wadah = document.getElementById('wadahAmplop');
-      const daftarStiker = ['💖', '✨', '💌', '🌸', '🐱', '🥰'];
-      for (let i = 0; i < 6; i++) {
-        const stiker = document.createElement('span');
-        stiker.className = 'sticker-pop';
-        stiker.textContent = daftarStiker[i % daftarStiker.length];
-        const tx = (Math.random() * 180 - 90).toFixed(0) + 'px';
-        const ty = (-60 - Math.random() * 65).toFixed(0) + 'px';
-        stiker.style.setProperty('--tx', tx);
-        stiker.style.setProperty('--ty', ty);
-        stiker.style.left = (42 + Math.random() * 16) + '%';
-        stiker.style.top = '45%';
-        wadah.appendChild(stiker);
-        setTimeout(() => stiker.remove(), 2200);
-      }
-
       if (!amplopTerbuka) {
         amplopTerbuka = true;
-        document.getElementById('panduanAmplop').textContent = '💡 Ketuk amplop lagi kalau mau munculin stikernya lagi';
+        document.getElementById('panduanAmplop').textContent = '💡 Pencet 2 stiker barengan biar keluar animasi perginya!';
         document.getElementById('panduanSetelahBuka').classList.remove('hidden');
         document.getElementById('btnLanjut1').classList.remove('hidden');
+        spawnPasanganStikerGaleri();
       }
     }
 
