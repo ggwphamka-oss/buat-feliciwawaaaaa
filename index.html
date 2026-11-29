@@ -23,6 +23,122 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* Animasi Amplop Slide 1 */
+    .envelope-box {
+      position: relative;
+      width: 240px;
+      height: 155px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      border-radius: 16px;
+      box-shadow: 0 14px 28px -8px rgba(225, 29, 72, 0.35);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .envelope-box:hover {
+      transform: scale(1.03);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-top: 86px solid #be123c;
+      transform-origin: top;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 3;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .envelope-box.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 120px solid #f43f5e;
+      border-right: 120px solid #fb7185;
+      border-bottom: 85px solid #e11d48;
+      border-top: 70px solid transparent;
+      border-radius: 0 0 16px 16px;
+      z-index: 2;
+    }
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 115px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .envelope-box.open .envelope-letter {
+      transform: translateY(-48px);
+      z-index: 4;
+    }
+    .envelope-seal {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 42px;
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 4;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .envelope-box.open .envelope-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+    /* Animasi Stiker Muncul Lalu Memudar */
+    .sticker-pop {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 20;
+      animation: stickerFloatFade 2.2s ease-out forwards;
+    }
+    @keyframes stickerFloatFade {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(-10deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(var(--tx), calc(var(--ty) * 0.4)) scale(1.15) rotate(6deg);
+      }
+      75% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx) * 1.3), var(--ty)) scale(0.95) rotate(14deg);
+      }
+    }
     /* Custom scrollbar halus untuk area cerita panjang */
     .cerita-scroll::-webkit-scrollbar {
       width: 6px;
@@ -39,43 +155,83 @@
 </head>
 <body class="bg-gradient-to-br from-rose-100 via-pink-50 to-amber-100 min-h-screen flex items-center justify-center p-4 text-slate-800">
 
-  <div class="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-white">
+  <div class="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-white relative overflow-hidden">
 
     <!-- Indikator Slide & Progress Bar -->
     <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-2">
-      <span>SLIDE <span id="slideNum">1</span> / 9</span>
-      <span id="slideTag" class="text-rose-500">PEMBUKA</span>
+      <span>SLIDE <span id="slideNum">1</span> / 10</span>
+      <span id="slideTag" class="text-rose-500">PESAN MASUK</span>
     </div>
     <div class="w-full bg-slate-200 h-2 rounded-full mb-6 overflow-hidden">
-      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 11.11%;"></div>
+      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 10%;"></div>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 1: Judul & Pembuka          -->
+    <!-- SLIDE 1: Amplop Rahasia & Stiker Memudar   -->
     <!-- ========================================== -->
     <div id="step-1" class="step-card active text-center">
+      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">KHUSUS BUAT FELI</span>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">Ada Surat Kecil Buat Feli</h1>
+      <p id="panduanAmplop" class="text-xs text-slate-500 mb-8">
+        👆 Ketuk amplopnya buat buka isinya
+      </p>
+
+      <div class="relative pt-8 pb-4 mb-4 flex justify-center items-center" id="wadahAmplop">
+        <div id="amplopUtama" onclick="bukaAmplop()" class="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter">
+            <p class="text-[10px] font-bold text-rose-500 uppercase tracking-wider mb-1">Dari: Hamka</p>
+            <p class="text-xs font-extrabold text-slate-800 leading-snug">
+              "Haloo Feli, ada presentasi penting yang harus kamu cek bentar..."
+            </p>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-seal">💌</div>
+        </div>
+      </div>
+
+      <p id="panduanSetelahBuka" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-xl p-2.5 mb-4">
+        ✨ Stikernya udah muncul tuh! Klik tombol di bawah buat lanjut ke pembuka.
+      </p>
+
+      <button id="btnLanjut1" onclick="nextStep(2, 'PEMBUKA')" class="hidden w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-200 transition active:scale-95">
+        Buka Pembuka →
+      </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 2: Judul & Pembuka Interaktif        -->
+    <!-- ========================================== -->
+    <div id="step-2" class="step-card text-center">
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">PRESENTASI PENTING</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Kenapa Harus Pacaran Sama Aku</h1>
-      <p class="text-slate-600 text-sm mb-5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Kenapa Harus Pacaran Sama Aku</h1>
+      <p class="text-slate-600 text-sm mb-4">
         Hidup terlalu singkat untuk di lewatkan tanpa mencoba cintakuuu
       </p>
+
+      <!-- Interaksi Geser Slider Sebelum Buka Celetukan -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-4 text-left">
+        <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+          <span class="text-slate-700">Geser level kepo Feli dulu:</span>
+          <span id="labelKepo" class="text-rose-500">0%</span>
+        </div>
+        <input id="sliderKepo" type="range" min="0" max="100" value="0" oninput="cekSliderKepo(this.value)" class="w-full accent-rose-500 cursor-pointer">
+        <p id="hintKepo" class="text-[11px] text-slate-400 mt-1">Geser sampai 100% buat buka catatan hamka 👉</p>
+      </div>
 
       <div id="celetukanAwal" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold p-3 rounded-xl mb-4">
         Memang hidup terlalu singkat, masa ga coba cintanya hamkaa
       </div>
 
-      <button id="btnMulai1" onclick="bukaCeletukanAwal()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-200 transition active:scale-95">
-        Mulai Investigasi 🔍
-      </button>
-      <button id="btnLanjut1" onclick="nextStep(2, 'TEBAK GOMBAL')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl transition">
-        Lanjut ke Slide 2 →
+      <button id="btnLanjut2" onclick="nextStep(3, 'TEBAK GOMBAL')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl transition">
+        Lanjut ke Tebak Gombal →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 2: Tebak-Tebakan       -->
+    <!-- SLIDE 3: Tebak-Tebakan                     -->
     <!-- ========================================== -->
-    <div id="step-2" class="step-card text-center">
+    <div id="step-3" class="step-card text-center">
       <h2 class="text-xl font-extrabold mb-3">Pemanasan Gombal Receh</h2>
       <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 mb-4">
         <p class="font-bold text-slate-800 text-sm">
@@ -83,23 +239,23 @@
         </p>
       </div>
 
-      <div id="jawabanGombal2" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-5 text-sm text-slate-800">
+      <div id="jawabanGombal3" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-5 text-sm text-slate-800">
         <p class="font-bold text-amber-800 mb-1">Jawabannya:</p>
         <p>karena without U, im not sure what cute means.......wleeeeee aowowkkw yayayay</p>
       </div>
 
-      <button id="btnBuka2" onclick="bukaGombal2()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition">
+      <button id="btnBuka3" onclick="bukaGombal3()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition">
         Buka Jawabannya 👀
       </button>
-      <button id="btnLanjut2" onclick="nextStep(3, '3 KEAHLIAN')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+      <button id="btnLanjut3" onclick="nextStep(4, '3 KEAHLIAN')" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
         Lanjut Lihat Skillku →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 3: 3 Keahlian Khusus                 -->
+    <!-- SLIDE 4: 3 Keahlian Khusus                 -->
     <!-- ========================================== -->
-    <div id="step-3" class="step-card">
+    <div id="step-4" class="step-card">
       <h2 class="text-xl font-extrabold mb-1">3 Keahlian Khususku</h2>
       <p class="text-xs text-slate-500 mb-4">Klik tombol "Tes" di masing-masing skill buat ngecek kualitasnya:</p>
 
@@ -138,15 +294,15 @@
         </div>
       </div>
 
-      <button onclick="nextStep(4, 'TESTIMONI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+      <button onclick="nextStep(5, 'TESTIMONI')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
         Lihat Testimoni Beberapa Orang →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 4: Testimoni Beberapa Orang               -->
+    <!-- SLIDE 5: Testimoni Beberapa Orang          -->
     <!-- ========================================== -->
-    <div id="step-4" class="step-card text-center">
+    <div id="step-5" class="step-card text-center">
       <h2 class="text-xl font-extrabold mb-1">Kata Mereka Tentang Aku</h2>
       <p class="text-xs text-slate-500 mb-4">100% review terpercaya (katanya):</p>
 
@@ -169,7 +325,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 5: Syarat & Ketentuan          -->
+    <!-- SLIDE 6: Syarat & Ketentuan                -->
     <!-- ========================================== -->
     <div id="step-6" class="step-card">
       <h2 class="text-xl font-extrabold mb-2">Syarat & Ketentuan Pacaran</h2>
@@ -193,7 +349,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 6: Cerita Kita & Foto Berkesan       -->
+    <!-- SLIDE 7: Cerita Kita & Foto Berkesan       -->
     <!-- ========================================== -->
     <div id="step-7" class="step-card text-center">
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">FOTO & CERITA SINGKAT</span>
@@ -223,7 +379,7 @@
 
       <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100 text-xs text-slate-700 text-left mb-4 min-h-[85px]">
         <p id="isiCeritaKita">
-          "mau transisi partner pemangku adat katanyaaa hehee"
+          "mau transisi partner pemangku adat katanyaaaa hehee"
         </p>
       </div>
 
@@ -233,7 +389,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 7: Sedikit......-->
+    <!-- SLIDE 8: Sedikit......                     -->
     <!-- ========================================== -->
     <div id="step-8" class="step-card">
       <div class="flex items-center justify-between mb-1">
@@ -266,15 +422,52 @@
         </button>
       </div>
 
-      <button onclick="nextStep(9, 'PENENTUAN')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
-        Lanjut ke Pertanyaan Terakhir 
+      <button onclick="nextStep(9, 'AGENDA KITA')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
+        Lanjut ke Agenda Kita →
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 8: Pertanyaan Inti      -->
+    <!-- SLIDE 9: Agenda Kalau Resmi               -->
     <!-- ========================================== -->
-    <div id="step-9" class="step-card text-center">
+    <div id="step-9" class="step-card">
+      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">RENCANA SIMPEL</span>
+      <h2 class="text-xl font-extrabold mb-1">Agenda Kalau Kita Resmi</h2>
+      <p class="text-xs text-slate-500 mb-4">Nggak usah muluk-muluk, cukup hal-hal kecil yang asik tiap hari:</p>
+
+      <div class="space-y-2.5 text-xs text-slate-700 mb-5">
+        <div class="bg-rose-50/70 border border-rose-100 p-3 rounded-2xl flex items-start gap-2.5">
+          <span class="text-base">🏫</span>
+          <div>
+            <p class="font-extrabold text-slate-900">Agenda 1: Cerita Bebas di Sekolah</p>
+            <p class="text-slate-600">Nggak perlu nyari-nyari alasan atau stecu lagi kalau mau cerita dan ngobrol langsung.</p>
+          </div>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-100 p-3 rounded-2xl flex items-start gap-2.5">
+          <span class="text-base">🍫</span>
+          <div>
+            <p class="font-extrabold text-slate-900">Agenda 2: Saling Jaga Mood</p>
+            <p class="text-slate-600">Kalau lagi capek atau badmood, ada tempat cerita tanpa perlu jaim.</p>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex items-start gap-2.5">
+          <span class="text-base">🤝</span>
+          <div>
+            <p class="font-extrabold text-slate-900">Agenda 3: Tetap Jadi Diri Sendiri</p>
+            <p class="text-slate-600">Tetap receh, nyambung, dan nggak gampang miskom.</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="nextStep(10, 'PENENTUAN')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
+        Lanjut ke Pertanyaan Terakhir →
+      </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 10: Pertanyaan Inti & Kode Redeem    -->
+    <!-- ========================================== -->
+    <div id="step-10" class="step-card text-center">
       <div id="areaNembak">
         <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">PERTANYAAN FINAL</span>
         <h2 class="text-base font-bold text-slate-700 mb-2">
@@ -295,25 +488,35 @@
         <p id="teksGodaan" class="text-xs text-slate-500 italic mt-3 min-h-[18px]"></p>
       </div>
 
-      <!-- Muncul Setelah Klik MAU -->
-      <div id="areaDiterima" class="hidden py-3">
-        <div class="text-5xl mb-3">🥳💖🎉</div>
-        <h2 class="text-2xl font-extrabold text-rose-600 mb-2">"YEEEEEKKKK RESMI PACARAN SAMA FELI 29/11/2026"</h2>
-        <p class="text-slate-600 text-sm mb-6">
-          Kabarin hamka sekarang jugaa, karena feli udah nerima cintanyaa
+      <!-- Muncul Setelah Klik MAU (Kode Redeem di Sekolah) -->
+      <div id="areaDiterima" class="hidden py-2">
+        <div class="text-4xl mb-2">🥳💖🎟️</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-rose-600 mb-1">"YEEEEEKKKK RESMI PACARAN SAMA FELI 29/11/2026"</h2>
+        <p class="text-slate-600 text-xs mb-4">
+          Gausah dijawab di chat! Simpen layar ini, trus bacain kode di bawah pas ketemu Hamka di sekolah.
         </p>
 
-        <!-- 6282162066928-->
-        <a href="https://wa.me/6282162066928?text=kasih%20tau%20hamka%20jawaban%20feli%20apaaa" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-200 transition">
-          Kirim Jawaban ke WhatsApp 💬
-        </a>
+        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-2xl p-4 mb-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-rose-500 mb-1">KODE REDEEM SEKOLAH</p>
+          <p id="kodeRedeem" class="text-2xl font-extrabold tracking-widest text-slate-900">FELI-2911</p>
+          <p id="misiKode" class="text-[11px] font-semibold text-rose-700 mt-1.5">
+            Misi: Sebutin kode ini sambil senyum paling manis pas ketemu di sekolah!
+          </p>
+        </div>
+
+        <button onclick="gantiKodeRedeem()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl mb-2 transition text-xs">
+          Acak Kode & Misi Lain 🎲
+        </button>
+        <p class="text-[11px] text-slate-400 italic">
+          *Wajib dibacain langsung pas ketemu di sekolah ya!
+        </p>
       </div>
     </div>
 
   </div>
 
   <script>
-    const totalSlides = 9;
+    const totalSlides = 10;
 
     function nextStep(step, tag) {
       document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active'));
@@ -323,21 +526,55 @@
       document.getElementById('progressBar').style.width = ((step / totalSlides) * 100) + '%';
     }
 
-    // Slide 1
-    function bukaCeletukanAwal() {
-      document.getElementById('celetukanAwal').classList.remove('hidden');
-      document.getElementById('btnMulai1').classList.add('hidden');
-      document.getElementById('btnLanjut1').classList.remove('hidden');
+    // Slide 1: Amplop & Stiker Muncul Lalu Memudar
+    let amplopTerbuka = false;
+    function bukaAmplop() {
+      const amplop = document.getElementById('amplopUtama');
+      amplop.classList.add('open');
+
+      const wadah = document.getElementById('wadahAmplop');
+      const daftarStiker = ['💖', '✨', '💌', '🌸', '🐱', '🥰'];
+      for (let i = 0; i < 6; i++) {
+        const stiker = document.createElement('span');
+        stiker.className = 'sticker-pop';
+        stiker.textContent = daftarStiker[i % daftarStiker.length];
+        const tx = (Math.random() * 180 - 90).toFixed(0) + 'px';
+        const ty = (-60 - Math.random() * 65).toFixed(0) + 'px';
+        stiker.style.setProperty('--tx', tx);
+        stiker.style.setProperty('--ty', ty);
+        stiker.style.left = (42 + Math.random() * 16) + '%';
+        stiker.style.top = '45%';
+        wadah.appendChild(stiker);
+        setTimeout(() => stiker.remove(), 2200);
+      }
+
+      if (!amplopTerbuka) {
+        amplopTerbuka = true;
+        document.getElementById('panduanAmplop').textContent = '💡 Ketuk amplop lagi kalau mau munculin stikernya lagi';
+        document.getElementById('panduanSetelahBuka').classList.remove('hidden');
+        document.getElementById('btnLanjut1').classList.remove('hidden');
+      }
     }
 
-    // Slide 2
-    function bukaGombal2() {
-      document.getElementById('jawabanGombal2').classList.remove('hidden');
-      document.getElementById('btnBuka2').classList.add('hidden');
-      document.getElementById('btnLanjut2').classList.remove('hidden');
+    // Slide 2: Slider Kepo
+    function cekSliderKepo(nilai) {
+      document.getElementById('labelKepo').textContent = nilai + '%';
+      if (parseInt(nilai, 10) >= 100) {
+        document.getElementById('celetukanAwal').classList.remove('hidden');
+        document.getElementById('btnLanjut2').classList.remove('hidden');
+        document.getElementById('hintKepo').textContent = '✅ Mantap, udah 100% siap!';
+        document.getElementById('hintKepo').className = 'text-[11px] font-bold text-emerald-600 mt-1';
+      }
     }
 
-    // Slide 3: 3 Keahlian Khusus
+    // Slide 3: Tebak Gombal
+    function bukaGombal3() {
+      document.getElementById('jawabanGombal3').classList.remove('hidden');
+      document.getElementById('btnBuka3').classList.add('hidden');
+      document.getElementById('btnLanjut3').classList.remove('hidden');
+    }
+
+    // Slide 4: 3 Keahlian Khusus
     const ketSkills = {
       1: "Jelas fast respon, chat feli aja notifikasi favorit hamka",
       2: "Green flag abis, dan jangan lupa hamka soft spoken bgt orangnyaa",
@@ -349,7 +586,7 @@
       document.getElementById('ketSkill' + num).className = "text-xs font-bold text-emerald-600";
     }
 
-    // Slide 4: Testimoni Palsu
+    // Slide 5: Testimoni Palsu
     let idxTestimoni = 0;
     const daftarTestimoni = [
       {
@@ -381,9 +618,9 @@
       nextStep(7, 'CERITA & FOTO');
     }
 
-    // Slide 6: Cerita Kita & Foto
+    // Slide 7: Cerita Kita & Foto
     const ceritaKita = {
-      1: "mau transisi partner pemangku adat katanyaaa hehee",
+      1: "mau transisi partner pemangku adat katanyaaaa hehee",
       2: "fotbar upacara di GOR, kaget tiba tiba feli chat besok foto yok? wkwk walaupun pas hari H nya Hamka pura pura lupaa kalo udah janjian foto(yaampun jahat x🙄)",
       3: "ahhaaha fotbar hari guru, nyari nyari orang buat minjem hp, soalnya sama smaa ga bawa hp kitaa KATANYA👍👺"
     };
@@ -421,7 +658,7 @@
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     }
 
-    // Slide 9: Tombol Nembak & Perayaan
+    // Slide 10: Tombol Nembak & Kode Redeem
     let percobaanNggak = 0;
     let skalaMau = 1;
     const daftarTeksNggak = [
@@ -464,6 +701,20 @@
 
       teksGodaan.textContent = daftarGodaan[percobaanNggak % daftarGodaan.length];
       percobaanNggak++;
+    }
+
+    const daftarKode = [
+      { kode: "FELI-2911", misi: "Misi: Sebutin kode ini sambil senyum paling manis pas ketemu di sekolah!" },
+      { kode: "SEKOLAH-88", misi: "Misi: Bacain kode ini pas ketemu di sekolah, gaboleh salting kabur!" },
+      { kode: "PEMDAT-01", misi: "Misi: Klaim kode ini langsung di depan Hamka!" },
+      { kode: "BATAGOR-77", misi: "Misi: Sebutin kode ini dengan suara jelas pas papasan!" }
+    ];
+    let idxKode = 0;
+
+    function gantiKodeRedeem() {
+      idxKode = (idxKode + 1) % daftarKode.length;
+      document.getElementById('kodeRedeem').textContent = daftarKode[idxKode].kode;
+      document.getElementById('misiKode').textContent = daftarKode[idxKode].misi;
     }
 
     function terimaCinta() {
