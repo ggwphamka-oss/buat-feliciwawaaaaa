@@ -254,11 +254,11 @@
 
     <!-- Indikator Slide & Progress Bar -->
     <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-2">
-      <span>SLIDE <span id="slideNum">1</span> / 10</span>
+      <span>SLIDE <span id="slideNum">1</span> / <span id="totalSlideLabel">9</span></span>
       <span id="slideTag" class="text-rose-500">PESAN MASUK</span>
     </div>
     <div class="w-full bg-slate-200 h-2 rounded-full mb-6 overflow-hidden">
-      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 10%;"></div>
+      <div id="progressBar" class="bg-rose-500 h-full transition-all duration-500" style="width: 11.11%;"></div>
     </div>
 
     <!-- ========================================== -->
@@ -286,7 +286,7 @@
       </div>
 
       <p id="panduanSetelahBuka" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-xl p-2.5 mb-4">
-        
+        Pencet dua stiker barengan buat nerbangin overlay-nya!
       </p>
 
       <button id="btnLanjut1" onclick="nextStep(2, 'PEMBUKA')" class="hidden w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-200 transition active:scale-95">
@@ -513,43 +513,6 @@
         </button>
       </div>
 
-      <button onclick="nextStep(9, 'AGENDA KITA')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
-        Lanjut ke Agenda Kita →
-      </button>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- SLIDE 9: Agenda Kalau Resmi               -->
-    <!-- ========================================== -->
-    <div id="step-9" class="step-card">
-      <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">RENCANA SIMPEL</span>
-      <h2 class="text-xl font-extrabold mb-1">Agenda Kalau Kita Resmi</h2>
-      <p class="text-xs text-slate-500 mb-4">Nggak usah muluk-muluk, cukup hal-hal kecil yang asik tiap hari:</p>
-
-      <div class="space-y-2.5 text-xs text-slate-700 mb-5">
-        <div class="bg-rose-50/70 border border-rose-100 p-3 rounded-2xl flex items-start gap-2.5">
-          <span class="text-base">🏫</span>
-          <div>
-            <p class="font-extrabold text-slate-900">Agenda 1: Cerita Bebas di Sekolah</p>
-            <p class="text-slate-600">Nggak perlu nyari-nyari alasan atau stecu lagi kalau mau cerita dan ngobrol langsung.</p>
-          </div>
-        </div>
-        <div class="bg-amber-50/70 border border-amber-100 p-3 rounded-2xl flex items-start gap-2.5">
-          <span class="text-base">🍫</span>
-          <div>
-            <p class="font-extrabold text-slate-900">Agenda 2: Saling Jaga Mood</p>
-            <p class="text-slate-600">Kalau lagi capek atau badmood, ada tempat cerita tanpa perlu jaim.</p>
-          </div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex items-start gap-2.5">
-          <span class="text-base">🤝</span>
-          <div>
-            <p class="font-extrabold text-slate-900">Agenda 3: Tetap Jadi Diri Sendiri</p>
-            <p class="text-slate-600">Tetap receh, nyambung, dan nggak gampang miskom.</p>
-          </div>
-        </div>
-      </div>
-
       <button onclick="nextStep(10, 'PENENTUAN')" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-rose-200 transition">
         Lanjut ke Pertanyaan Terakhir →
       </button>
@@ -606,10 +569,10 @@
   </div>
 
   <script>
-    const totalSlides = 10;
+    const totalSlides = 9;
+    const urutanSlide = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 
     function nextStep(step, tag) {
-      // Tutup overlay stiker kalau pindah slide
       const overlay = document.getElementById('overlayStiker');
       if (overlay) {
         overlay.classList.remove('tampil');
@@ -618,18 +581,18 @@
 
       document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active'));
       document.getElementById('step-' + step).classList.add('active');
-      document.getElementById('slideNum').textContent = step;
+
+      const posisiUrutan = urutanSlide.indexOf(step);
+      const nomorTampil = posisiUrutan >= 0 ? posisiUrutan + 1 : step;
+      document.getElementById('slideNum').textContent = nomorTampil;
       document.getElementById('slideTag').textContent = tag;
-      document.getElementById('progressBar').style.width = ((step / totalSlides) * 100) + '%';
+      document.getElementById('progressBar').style.width = ((nomorTampil / totalSlides) * 100) + '%';
     }
 
     // ========== SLIDE 1: Stiker Full Screen ==========
-    // Kamu tinggal ganti / tambah file stiker di array ini
     const stikerGaleri = [
-      "stiker-1.png",
-      "stiker-2.png",
-      "stiker-3.png",
-      "stiker-4.png"
+      "stiker-1.jpg",
+      "stiker-2.jpg"
     ];
 
     let amplopTerbuka = false;
@@ -655,7 +618,7 @@
       const img = document.createElement('img');
       img.src = srcFile;
       img.alt = label;
-      img.className = 'stiker-full ' + posisi; // kiri / kanan
+      img.className = 'stiker-full ' + posisi;
       img.onerror = function () {
         this.onerror = null;
         this.src = 'https://placehold.co/220x220/ffe4e6/e11d48?text=' + encodeURIComponent(label);
@@ -687,20 +650,15 @@
           }
 
           const sekarang = Date.now();
-          // Hanya hitung stiker yang dipencet dalam 600ms terakhir
           stikerTerpilih = stikerTerpilih.filter(item => sekarang - item.waktu <= 600);
 
           if (!stikerTerpilih.some(item => item.el === stiker)) {
             stikerTerpilih.push({ el: stiker, waktu: sekarang, posisiIdx });
           }
 
-          // Feedback visual kecil
-          stiker.style.transform = stiker.classList.contains('kiri')
-            ? 'translateY(-50%) scale(1.08)'
-            : 'translateY(-50%) scale(1.08)';
+          stiker.style.transform = 'translateY(-50%) scale(1.08)';
 
           if (stikerTerpilih.length >= 2) {
-            // ===== DUA STIKER DITEKAN BERBARENGAN =====
             clearTimeout(timerPeringatanTunggal);
             const [pertama, kedua] = stikerTerpilih;
             stikerTerpilih = [];
@@ -710,19 +668,17 @@
 
             tampilkanNotifStiker('Wushh! Stiker barengan terbang 🚀✨');
 
-            // Setelah animasi selesai, tutup overlay
             setTimeout(() => {
               overlay.classList.remove('tampil');
               overlay.innerHTML = '';
             }, 900);
           } else {
-            // ===== CUMA SATU YANG DIPENCET → MARAH =====
             clearTimeout(timerPeringatanTunggal);
             timerPeringatanTunggal = setTimeout(() => {
               if (stikerTerpilih.length === 1 && stikerTerpilih[0].el === stiker) {
                 stiker.style.transform = '';
                 stiker.classList.remove('stiker-goyang');
-                void stiker.offsetWidth; // force reflow
+                void stiker.offsetWidth;
                 stiker.classList.add('stiker-goyang');
                 tampilkanNotifStiker('Harus pencet barengan woik! 😤');
                 stikerTerpilih = [];
@@ -743,11 +699,10 @@
 
       if (!amplopTerbuka) {
         amplopTerbuka = true;
-        document.getElementById('panduanAmplop').
+        document.getElementById('panduanAmplop').classList.add('hidden');
         document.getElementById('panduanSetelahBuka').classList.remove('hidden');
         document.getElementById('btnLanjut1').classList.remove('hidden');
 
-        // Munculkan overlay stiker full screen
         spawnPasanganStikerFull();
       }
     }
@@ -921,9 +876,10 @@
       });
       document.getElementById('areaNembak').classList.add('hidden');
       document.getElementById('areaDiterima').classList.remove('hidden');
+      document.getElementById('slideNum').textContent = totalSlides;
       document.getElementById('slideTag').textContent = 'RESMI!';
       document.getElementById('progressBar').style.width = '100%';
     }
   </script>
 </body>
-        </html>
+</html>
