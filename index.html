@@ -114,70 +114,121 @@
       transform: translateX(-50%) scale(0.5);
       pointer-events: none;
     }
-    /* Stiker Galeri Interaktif */
-    .stiker-galeri {
+
+    /* ========== STIKER FULL SCREEN OVERLAY (Slide 1 saja) ========== */
+    #overlayStiker {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    #overlayStiker.tampil {
+      display: flex;
+    }
+
+    .stiker-full {
       position: absolute;
-      width: 58px;
-      height: 58px;
+      width: min(48vw, 220px);
+      height: min(48vw, 220px);
       object-fit: contain;
       background: #ffffff;
-      padding: 4px;
-      border-radius: 14px;
-      border: 2px solid #fecdd3;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      padding: 10px;
+      border-radius: 28px;
+      border: 4px solid #fecdd3;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
-      z-index: 25;
       transition: transform 0.2s ease, opacity 0.3s ease;
+      z-index: 105;
     }
-    .stiker-galeri:hover {
-      transform: scale(1.08);
+    .stiker-full:active {
+      transform: scale(0.96);
     }
+    .stiker-full.kiri {
+      left: 4%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .stiker-full.kanan {
+      right: 4%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Marah (cuma satu yang dipencet) */
     .stiker-goyang {
-      animation: goyangTolak 0.35s ease;
+      animation: goyangTolak 0.4s ease;
     }
     @keyframes goyangTolak {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      25% { transform: translateX(-8px) rotate(-8deg); }
-      75% { transform: translateX(8px) rotate(8deg); }
+      0%, 100% { transform: translateY(-50%) translateX(0) rotate(0deg); }
+      20% { transform: translateY(-50%) translateX(-12px) rotate(-10deg); }
+      40% { transform: translateY(-50%) translateX(12px) rotate(10deg); }
+      60% { transform: translateY(-50%) translateX(-8px) rotate(-6deg); }
+      80% { transform: translateY(-50%) translateX(8px) rotate(6deg); }
     }
+    .stiker-full.kiri.stiker-goyang {
+      animation: goyangTolak 0.4s ease;
+    }
+    .stiker-full.kanan.stiker-goyang {
+      animation: goyangTolakKanan 0.4s ease;
+    }
+    @keyframes goyangTolakKanan {
+      0%, 100% { transform: translateY(-50%) translateX(0) rotate(0deg); }
+      20% { transform: translateY(-50%) translateX(12px) rotate(10deg); }
+      40% { transform: translateY(-50%) translateX(-12px) rotate(-10deg); }
+      60% { transform: translateY(-50%) translateX(8px) rotate(6deg); }
+      80% { transform: translateY(-50%) translateX(-8px) rotate(-6deg); }
+    }
+
+    /* Animasi lucu pergi (dua stiker barengan) */
     .stiker-pergi-kiri {
-      animation: pergiKiri 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: pergiKiriFull 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
       pointer-events: none;
     }
     .stiker-pergi-kanan {
-      animation: pergiKanan 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: pergiKananFull 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
       pointer-events: none;
     }
-    @keyframes pergiKiri {
-      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
-      100% { opacity: 0; transform: translate(-150px, -95px) scale(0.35) rotate(-35deg); }
+    @keyframes pergiKiriFull {
+      0%   { opacity: 1; transform: translateY(-50%) scale(1) rotate(0deg); }
+      30%  { opacity: 1; transform: translateY(-60%) scale(1.15) rotate(-15deg); }
+      100% { opacity: 0; transform: translate(-120vw, -80vh) scale(0.2) rotate(-45deg); }
     }
-    @keyframes pergiKanan {
-      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
-      100% { opacity: 0; transform: translate(150px, -95px) scale(0.35) rotate(35deg); }
+    @keyframes pergiKananFull {
+      0%   { opacity: 1; transform: translateY(-50%) scale(1) rotate(0deg); }
+      30%  { opacity: 1; transform: translateY(-60%) scale(1.15) rotate(15deg); }
+      100% { opacity: 0; transform: translate(120vw, -80vh) scale(0.2) rotate(45deg); }
     }
-    .notif-stiker {
+
+    /* Notif marah / sukses di tengah layar */
+    .notif-stiker-full {
       position: absolute;
-      top: -12px;
+      top: 18%;
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
       color: #ffffff;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 800;
-      padding: 5px 11px;
+      padding: 10px 18px;
       border-radius: 999px;
       white-space: nowrap;
-      z-index: 30;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
-      animation: popNotif 0.25s ease-out;
+      z-index: 120;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.4);
+      animation: popNotifFull 0.3s ease-out;
+      pointer-events: none;
     }
-    @keyframes popNotif {
-      from { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    @keyframes popNotifFull {
+      from { opacity: 0; transform: translate(-50%, 12px) scale(0.85); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
+
     /* Custom scrollbar halus untuk area cerita panjang */
     .cerita-scroll::-webkit-scrollbar {
       width: 6px;
@@ -194,6 +245,11 @@
 </head>
 <body class="bg-gradient-to-br from-rose-100 via-pink-50 to-amber-100 min-h-screen flex items-center justify-center p-4 text-slate-800">
 
+  <!-- Overlay Stiker Full Screen (hanya muncul di slide 1 setelah amplop dibuka) -->
+  <div id="overlayStiker">
+    <!-- stiker akan di-inject di sini lewat JS -->
+  </div>
+
   <div class="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-white relative overflow-hidden">
 
     <!-- Indikator Slide & Progress Bar -->
@@ -206,7 +262,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- SLIDE 1: Amplop Rahasia & Stiker Galeri     -->
+    <!-- SLIDE 1: Amplop Rahasia & Stiker Full Screen -->
     <!-- ========================================== -->
     <div id="step-1" class="step-card active text-center">
       <span class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-2">KHUSUS BUAT FELI</span>
@@ -248,7 +304,6 @@
         Hidup terlalu singkat untuk di lewatkan tanpa mencoba cintakuuu
       </p>
 
-      <!-- Interaksi Geser Slider Sebelum Buka Celetukan -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-4 text-left">
         <div class="flex justify-between items-center text-xs font-bold mb-1.5">
           <span class="text-slate-700">Geser level kepo Feli dulu:</span>
@@ -409,7 +464,6 @@
         </div>
       </div>
 
-      <!-- Tab Timeline Cerita Interaktif -->
       <div class="flex gap-1.5 justify-center mb-3">
         <button id="tabCerita1" onclick="pilihCerita(1)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500 text-white transition">1. Fotbar 1</button>
         <button id="tabCerita2" onclick="pilihCerita(2)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 transition">2. Fotbar 2</button>
@@ -437,7 +491,6 @@
       </div>
       <h2 class="text-xl font-extrabold mb-3">SEDIKIT KILAS BALIK LAH YAA</h2>
 
-      <!-- Kotak Cerita Panjang yang Bisa Di-Scroll ke Bawah -->
       <div id="kotakCeritaPanjang" onscroll="cekScrollCerita()" class="cerita-scroll max-h-60 overflow-y-auto bg-rose-50/60 border border-rose-200 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed space-y-3 mb-3">
         <p>
           Keinget banget pas feli nge chat hamka buat nanyain boleh pinjem sarung buat outbound gaa yaaa? wkskwk dan lucunya waktu itu hamka cuman ng-like pesan nya felii karena waktu itu hamka ngerasa kalo emang itu modusnya feli aja biar bisa ngedeketin hamkaa🙄hduhh apalagi pas ngechat buat nitip di beliin buku saku, hanya hmka balas 2 bubble chat yang isinya cuman "hah emang disuruh beli?" sama "okeoke" disitu karna emang lagi zaman stecu setecu nya karena feli juga "BISA DIBILANG" udh deket ama cowo ( bop bop bop) yaa jadinya hamka jaga jarak ajaaaa
@@ -453,7 +506,6 @@
         </p>
       </div>
 
-      <!-- Interaksi Tambahan di Slide 8 -->
       <div class="flex items-center justify-between text-xs text-slate-500 mb-4">
         <span id="statusBaca">⬇️ Geser ke bawah buat baca sampai habis</span>
         <button onclick="scrollKeBawahCerita()" class="text-rose-600 font-bold hover:underline">
@@ -527,7 +579,6 @@
         <p id="teksGodaan" class="text-xs text-slate-500 italic mt-3 min-h-[18px]"></p>
       </div>
 
-      <!-- Muncul Setelah Klik MAU (Kode Redeem di Sekolah) -->
       <div id="areaDiterima" class="hidden py-2">
         <div class="text-4xl mb-2">🥳💖🎟️</div>
         <h2 class="text-xl sm:text-2xl font-extrabold text-rose-600 mb-1">"YEEEEEKKKK RESMI PACARAN SAMA FELI 29/11/2026"</h2>
@@ -558,6 +609,13 @@
     const totalSlides = 10;
 
     function nextStep(step, tag) {
+      // Tutup overlay stiker kalau pindah slide
+      const overlay = document.getElementById('overlayStiker');
+      if (overlay) {
+        overlay.classList.remove('tampil');
+        overlay.innerHTML = '';
+      }
+
       document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active'));
       document.getElementById('step-' + step).classList.add('active');
       document.getElementById('slideNum').textContent = step;
@@ -565,8 +623,8 @@
       document.getElementById('progressBar').style.width = ((step / totalSlides) * 100) + '%';
     }
 
-    // Slide 1: Stiker dari galeri sendiri (upload ke repo GitHub)
-    // Wajib dipencet barengan buat keluar animasi pergi; kalau cuma 1 stiker akan protes
+    // ========== SLIDE 1: Stiker Full Screen ==========
+    // Kamu tinggal ganti / tambah file stiker di array ini
     const stikerGaleri = [
       "stiker-1.png",
       "stiker-2.png",
@@ -579,35 +637,35 @@
     let timerPeringatanTunggal = null;
 
     function tampilkanNotifStiker(pesan) {
-      const wadah = document.getElementById('wadahAmplop');
-      const lama = wadah.querySelector('.notif-stiker');
+      const overlay = document.getElementById('overlayStiker');
+      const lama = overlay.querySelector('.notif-stiker-full');
       if (lama) lama.remove();
 
       const notif = document.createElement('div');
-      notif.className = 'notif-stiker';
+      notif.className = 'notif-stiker-full';
       notif.textContent = pesan;
-      wadah.appendChild(notif);
+      overlay.appendChild(notif);
 
       setTimeout(() => {
         if (notif.parentElement) notif.remove();
-      }, 1500);
+      }, 1600);
     }
 
-    function buatStikerGaleri(srcFile, label) {
+    function buatStikerFull(srcFile, label, posisi) {
       const img = document.createElement('img');
       img.src = srcFile;
       img.alt = label;
-      img.className = 'stiker-galeri';
+      img.className = 'stiker-full ' + posisi; // kiri / kanan
       img.onerror = function () {
         this.onerror = null;
-        this.src = 'https://placehold.co/120x120/ffe4e6/e11d48?text=' + encodeURIComponent(label);
+        this.src = 'https://placehold.co/220x220/ffe4e6/e11d48?text=' + encodeURIComponent(label);
       };
       return img;
     }
 
-    function spawnPasanganStikerGaleri() {
-      const wadah = document.getElementById('wadahAmplop');
-      wadah.querySelectorAll('.stiker-galeri').forEach(el => el.remove());
+    function spawnPasanganStikerFull() {
+      const overlay = document.getElementById('overlayStiker');
+      overlay.innerHTML = '';
       stikerTerpilih = [];
 
       const idx1 = Math.floor(Math.random() * stikerGaleri.length);
@@ -616,60 +674,67 @@
         idx2 = (idx1 + 1) % stikerGaleri.length;
       }
 
-      const s1 = buatStikerGaleri(stikerGaleri[idx1], 'Stiker 1');
-      const s2 = buatStikerGaleri(stikerGaleri[idx2], 'Stiker 2');
-
-      s1.style.left = '10%';
-      s1.style.top = '18%';
-      s2.style.right = '10%';
-      s2.style.top = '18%';
+      const s1 = buatStikerFull(stikerGaleri[idx1], 'Stiker 1', 'kiri');
+      const s2 = buatStikerFull(stikerGaleri[idx2], 'Stiker 2', 'kanan');
 
       [s1, s2].forEach((stiker, posisiIdx) => {
         stiker.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
+          e.preventDefault();
+
           if (stiker.classList.contains('stiker-pergi-kiri') || stiker.classList.contains('stiker-pergi-kanan')) {
             return;
           }
 
           const sekarang = Date.now();
-          stikerTerpilih = stikerTerpilih.filter(item => sekarang - item.waktu <= 550);
+          // Hanya hitung stiker yang dipencet dalam 600ms terakhir
+          stikerTerpilih = stikerTerpilih.filter(item => sekarang - item.waktu <= 600);
 
           if (!stikerTerpilih.some(item => item.el === stiker)) {
             stikerTerpilih.push({ el: stiker, waktu: sekarang, posisiIdx });
           }
 
-          stiker.style.transform = 'scale(1.14)';
+          // Feedback visual kecil
+          stiker.style.transform = stiker.classList.contains('kiri')
+            ? 'translateY(-50%) scale(1.08)'
+            : 'translateY(-50%) scale(1.08)';
 
           if (stikerTerpilih.length >= 2) {
+            // ===== DUA STIKER DITEKAN BERBARENGAN =====
             clearTimeout(timerPeringatanTunggal);
             const [pertama, kedua] = stikerTerpilih;
             stikerTerpilih = [];
 
             pertama.el.classList.add(pertama.posisiIdx === 0 ? 'stiker-pergi-kiri' : 'stiker-pergi-kanan');
             kedua.el.classList.add(kedua.posisiIdx === 0 ? 'stiker-pergi-kiri' : 'stiker-pergi-kanan');
-            tampilkanNotifStiker('Wushh! Stiker barengan terbang 🚀');
 
+            tampilkanNotifStiker('Wushh! Stiker barengan terbang 🚀✨');
+
+            // Setelah animasi selesai, tutup overlay
             setTimeout(() => {
-              spawnPasanganStikerGaleri();
-            }, 800);
+              overlay.classList.remove('tampil');
+              overlay.innerHTML = '';
+            }, 900);
           } else {
+            // ===== CUMA SATU YANG DIPENCET → MARAH =====
             clearTimeout(timerPeringatanTunggal);
             timerPeringatanTunggal = setTimeout(() => {
               if (stikerTerpilih.length === 1 && stikerTerpilih[0].el === stiker) {
                 stiker.style.transform = '';
                 stiker.classList.remove('stiker-goyang');
-                void stiker.offsetWidth;
+                void stiker.offsetWidth; // force reflow
                 stiker.classList.add('stiker-goyang');
-                tampilkanNotifStiker('Harus pencet barengan woik!');
+                tampilkanNotifStiker('Harus pencet barengan woik! 😤');
                 stikerTerpilih = [];
               }
-            }, 260);
+            }, 280);
           }
         });
       });
 
-      wadah.appendChild(s1);
-      wadah.appendChild(s2);
+      overlay.appendChild(s1);
+      overlay.appendChild(s2);
+      overlay.classList.add('tampil');
     }
 
     function bukaAmplop() {
@@ -681,11 +746,13 @@
         document.getElementById('panduanAmplop').textContent = '💡 Pencet 2 stiker barengan biar keluar animasi perginya!';
         document.getElementById('panduanSetelahBuka').classList.remove('hidden');
         document.getElementById('btnLanjut1').classList.remove('hidden');
-        spawnPasanganStikerGaleri();
+
+        // Munculkan overlay stiker full screen
+        spawnPasanganStikerFull();
       }
     }
 
-    // Slide 2: Slider Kepo
+    // ========== SLIDE 2: Slider Kepo ==========
     function cekSliderKepo(nilai) {
       document.getElementById('labelKepo').textContent = nilai + '%';
       if (parseInt(nilai, 10) >= 100) {
@@ -696,14 +763,14 @@
       }
     }
 
-    // Slide 3: Tebak Gombal
+    // ========== SLIDE 3: Tebak Gombal ==========
     function bukaGombal3() {
       document.getElementById('jawabanGombal3').classList.remove('hidden');
       document.getElementById('btnBuka3').classList.add('hidden');
       document.getElementById('btnLanjut3').classList.remove('hidden');
     }
 
-    // Slide 4: 3 Keahlian Khusus
+    // ========== SLIDE 4: 3 Keahlian Khusus ==========
     const ketSkills = {
       1: "Jelas fast respon, chat feli aja notifikasi favorit hamka",
       2: "Green flag abis, dan jangan lupa hamka soft spoken bgt orangnyaa",
@@ -715,7 +782,7 @@
       document.getElementById('ketSkill' + num).className = "text-xs font-bold text-emerald-600";
     }
 
-    // Slide 5: Testimoni Palsu
+    // ========== SLIDE 5: Testimoni ==========
     let idxTestimoni = 0;
     const daftarTestimoni = [
       {
@@ -737,7 +804,7 @@
       document.getElementById('namaTestimoni').textContent = daftarTestimoni[idxTestimoni].nama;
     }
 
-    // Slide 6: Validasi Checkbox
+    // ========== SLIDE 6: Validasi Checkbox ==========
     function validasiAturan() {
       if (!document.getElementById('cekAturan').checked) {
         document.getElementById('errorAturan').classList.remove('hidden');
@@ -747,7 +814,7 @@
       nextStep(7, 'CERITA & FOTO');
     }
 
-    // Slide 7: Cerita Kita & Foto
+    // ========== SLIDE 7: Cerita Kita & Foto ==========
     const ceritaKita = {
       1: "mau transisi partner pemangku adat katanyaaaa hehee",
       2: "fotbar upacara di GOR, kaget tiba tiba feli chat besok foto yok? wkwk walaupun pas hari H nya Hamka pura pura lupaa kalo udah janjian foto(yaampun jahat x🙄)",
@@ -765,7 +832,7 @@
       });
     }
 
-    // Slide 8: Cerita Panjang Scrollable
+    // ========== SLIDE 8: Cerita Panjang Scrollable ==========
     function cekScrollCerita() {
       const box = document.getElementById('kotakCeritaPanjang');
       const maxScroll = box.scrollHeight - box.clientHeight;
@@ -787,7 +854,7 @@
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     }
 
-    // Slide 10: Tombol Nembak & Kode Redeem
+    // ========== SLIDE 10: Tombol Nembak & Kode Redeem ==========
     let percobaanNggak = 0;
     let skalaMau = 1;
     const daftarTeksNggak = [
@@ -859,4 +926,4 @@
     }
   </script>
 </body>
-</html>
+        </html>
